@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="تقرير احترافي شامل لتحليل موقع شركة إجادة المهنية - عيوب وحلول واقتراحات تطوير">
+<meta name="author" content="تقرير تحليلي احترافي">
+<title>التقرير الاستراتيجي الشامل | تحليل موقع إجادة المهنية</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ==================== Design System ==================== */
+:root {
+  --primary: #102B4E;
+  --primary-light: #1d4677;
+  --primary-dark: #081a30;
+  --gold: #A29068;
+  --gold-light: #c4ad7d;
+  --gold-dark: #8a7a55;
+  --accent: #d4af37;
+  --bg-light: #f8f9fc;
+  --bg-cream: #f1f1ed;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-body: #4a5568;
+  --text-muted: #718096;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --critical: #dc2626;
+  --info: #3b82f6;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(16, 43, 78, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 43, 78, 0.12);
+  --shadow-xl: 0 24px 64px rgba(16, 43, 78, 0.18);
+  --gradient-primary: linear-gradient(135deg, #102B4E 0%, #1d4677 100%);
+  --gradient-gold: linear-gradient(135deg, #A29068 0%, #d4af37 100%);
+  --gradient-hero: linear-gradient(135deg, #081a30 0%, #102B4E 50%, #1d4677 100%);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== Reset & Base ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+*::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Tajawal', 'Cairo', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-body);
+  background: var(--bg-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; transition: var(--transition); }
+
+/* ==================== Custom Scrollbar ==================== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-cream); }
+::-webkit-scrollbar-thumb { background: var(--gradient-gold); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+/* ==================== Loader ==================== */
+.loader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--gradient-hero);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.loader.hidden { opacity: 0; visibility: hidden; }
+.loader-content {
+  text-align: center;
+  color: white;
+}
+.loader-logo {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.loader-bar {
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-gold);
+  animation: loaderProgress 1.2s ease-in-out infinite;
+}
+@keyframes loaderProgress {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ==================== Progress Bar (Top Reading) ==================== */
+.reading-progress {
+  position: fixed;
+  top: 0; right: 0;
+  width: 0;
+  height: 4px;
+  background: var(--gradient-gold);
+  z-index: 9998;
+  transition: width 0.1s ease;
+}
+
+/* ==================== Navigation ==================== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(16, 43, 78, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1000;
+  padding: 0.85rem 0;
+  transition: var(--transition);
+  border-bottom: 1px solid rgba(162, 144, 104, 0.2);
+}
+.navbar.scrolled {
+  padding: 0.6rem 0;
+  background: rgba(8, 26, 48, 0.98);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-brand i {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  position: relative;
+}
+.nav-links a:hover {
+  color: var(--gold-light);
+  background: rgba(162, 144, 104, 0.15);
+}
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* ==================== Hero Section ==================== */
+.hero {
+  min-height: 100vh;
+  background: var(--gradient-hero);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px 2rem 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(162, 144, 104, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(29, 70, 119, 0.3) 0%, transparent 50%);
+  z-index: 1;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 30L0 0M30 30L60 0M30 30L60 60M30 30L0 60' stroke='%23A29068' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E");
+  z-index: 1;
+  opacity: 0.4;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 600px 600px; }
+}
+.hero-content {
+  max-width: 1100px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.2rem;
+  background: rgba(162, 144, 104, 0.15);
+  border: 1px solid rgba(162, 144, 104, 0.4);
+  border-radius: 50px;
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  animation: fadeInDown 0.8s ease;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5.5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero h1 .gold-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p.lead {
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  color: rgba(255,255,255,0.85);
+  max-width: 850px;
+  margin: 0 auto 2.5rem;
+  font-weight: 400;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 3rem;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+.hero-meta div { display: flex; align-items: center; gap: 0.5rem; }
+.hero-meta i { color: var(--gold-light); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  animation: fadeInUp 0.8s ease 0.8s both;
+}
+.stat-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(162, 144, 104, 0.3);
+  padding: 1.8rem 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(162, 144, 104, 0.1);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+.stat-card .num {
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1;
+}
+.stat-card .label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.6);
+  animation: bounce 2s infinite;
+  z-index: 3;
+  font-size: 1.5rem;
+}
+
+/* ==================== General Sections ==================== */
+section {
+  padding: 80px 0;
+  position: relative;
+}
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem;
+}
+.section-tag {
+  display: inline-block;
+  background: var(--gradient-gold);
+  color: white;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(162, 144, 104, 0.3);
+}
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ==================== Executive Summary ==================== */
+.executive {
+  background: white;
+}
+.exec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.exec-text h3 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+.exec-text p {
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+.score-circle {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.score-circle svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.score-circle .bg-circle {
+  fill: none;
+  stroke: var(--bg-cream);
+  stroke-width: 14;
+}
+.score-circle .progress-circle {
+  fill: none;
+  stroke: url(#scoreGradient);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 754;
+  stroke-dashoffset: 754;
+  transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.score-circle.animated .progress-circle {
+  stroke-dashoffset: 414;
+}
+.score-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.score-content .num {
+  font-size: 4rem;
+  font-weight: 900;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.score-content .max { font-size: 1.5rem; color: var(--text-muted); }
+.score-content .label {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ==================== Tabs Navigation ==================== */
+.tabs {
+  background: var(--bg-cream);
+  padding: 60px 0;
+}
+.tab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+  background: white;
+  padding: 0.5rem;
+  border-radius: 50px;
+  max-width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: var(--shadow-md);
+}
+.tab-btn {
+  padding: 0.7rem 1.4rem;
+  background: transparent;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 43, 78, 0.25);
+}
+.tab-content { display: none; animation: fadeIn 0.5s ease; }
+.tab-content.active { display: block; }
+
+/* ==================== Cards Grid ==================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid transparent;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--gradient-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+.card:hover::before { transform: scaleX(1); }
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+.card.gold .card-icon { background: var(--gradient-gold); }
+.card.danger .card-icon { background: linear-gradient(135deg, #dc2626, #f87171); }
+.card.success .card-icon { background: linear-gradient(135deg, #10b981, #34d399); }
+.card.warning .card-icon { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.card h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  font-weight: 800;
+}
+.card p { color: var(--text-body); font-size: 0.97rem; }
+.card ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+.card ul li {
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.92rem;
+  color: var(--text-body);
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+}
+.card ul li:last-child { border-bottom: none; }
+.card ul li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 4px;
+  font-size: 0.7rem;
+}
+.card.danger ul li::before { content: '\f00d'; color: var(--danger); }
+
+/* ==================== Defects Section ==================== */
+.defects-section {
+  background: linear-gradient(180deg, var(--bg-light) 0%, white 100%);
+}
+.defect-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.defect-category {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border-right: 6px solid var(--danger);
+}
+.defect-category.high { border-right-color: var(--warning); }
+.defect-category.medium { border-right-color: var(--info); }
+.defect-category.low { border-right-color: var(--success); }
+.defect-header {
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.05), rgba(220, 38, 38, 0.02));
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+.defect-category.high .defect-header { background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(245, 158, 11, 0.02)); }
+.defect-category.medium .defect-header { background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(59, 130, 246, 0.02)); }
+.defect-category.low .defect-header { background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.02)); }
+.defect-priority {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.defect-category.high .defect-priority { background: var(--warning); }
+.defect-category.medium .defect-priority { background: var(--info); }
+.defect-category.low .defect-priority { background: var(--success); }
+.defect-title {
+  flex-grow: 1;
+}
+.defect-title h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+.defect-title small { color: var(--text-muted); font-size: 0.9rem; }
+.defect-count {
+  background: var(--bg-cream);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+.defect-toggle {
+  margin-right: 1rem;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+}
+.defect-category.open .defect-toggle { transform: rotate(180deg); }
+.defect-body {
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.5s ease;
+}
+.defect-category.open .defect-body {
+  max-height: 3000px;
+  padding: 0 2rem 2rem;
+}
+.defect-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.defect-item {
+  background: var(--bg-light);
+  padding: 1.2rem 1.5rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+  transition: var(--transition);
+  border-right: 3px solid var(--border);
+}
+.defect-item:hover {
+  transform: translateX(-5px);
+  border-right-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+.defect-num {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.defect-text { font-size: 0.97rem; line-height: 1.7; }
+.defect-text strong { color: var(--primary); display: block; margin-bottom: 0.3rem; }
+
+/* ==================== Roadmap Timeline ==================== */
+.roadmap {
+  background: var(--primary);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.roadmap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 30% 20%, rgba(162, 144, 104, 0.1) 0%, transparent 60%);
+}
+.roadmap .section-title { color: white; }
+.roadmap .section-subtitle { color: rgba(255,255,255,0.7); }
+.timeline {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  right: 50%;
+  width: 3px;
+  background: var(--gradient-gold);
+  transform: translateX(50%);
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 3rem;
+  width: 50%;
+}
+.timeline-item:nth-child(odd) {
+  margin-right: 50%;
+  padding-left: 3rem;
+}
+.timeline-item:nth-child(even) {
+  margin-right: 0;
+  padding-right: 3rem;
+  text-align: right;
+}
+.timeline-marker {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: var(--gradient-gold);
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 0 0 4px rgba(162, 144, 104, 0.3);
+  animation: pulseGold 2s infinite;
+}
+.timeline-item:nth-child(odd) .timeline-marker { left: -15px; }
+.timeline-item:nth-child(even) .timeline-marker { right: -15px; }
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(162, 144, 104, 0.3); }
+  50% { box-shadow: 0 0 0 12px rgba(162, 144, 104, 0); }
+}
+.timeline-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(162, 144, 104, 0.3);
+  padding: 1.8rem;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.timeline-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+.timeline-phase {
+  display: inline-block;
+  background: var(--gradient-gold);
+  color: white;
+  padding: 0.3rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.timeline-card h3 {
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 0.6rem;
+  font-weight: 800;
+}
+.timeline-card .duration {
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.timeline-item:nth-child(even) .timeline-card .duration { justify-content: flex-end; }
+.timeline-card ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+.timeline-card ul li {
+  padding: 0.4rem 0;
+  font-size: 0.93rem;
+  color: rgba(255,255,255,0.85);
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+}
+.timeline-card ul li::before {
+  content: '\f061';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.timeline-item:nth-child(even) .timeline-card ul li {
+  flex-direction: row-reverse;
+}
+
+/* ==================== Features Section ==================== */
+.features {
+  background: white;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.feature-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.feature-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+.feature-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(162, 144, 104, 0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.feature-card:hover::after { opacity: 1; }
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, rgba(162, 144, 104, 0.15), rgba(212, 175, 55, 0.1));
+  color: var(--gold);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin-bottom: 1.2rem;
+  transition: var(--transition);
+}
+.feature-card:hover .feature-icon {
+  background: var(--gradient-gold);
+  color: white;
+  transform: rotate(5deg) scale(1.05);
+}
+.feature-card h3 {
+  font-size: 1.15rem;
+  color: var(--primary);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.feature-card p {
+  font-size: 0.93rem;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+/* ==================== Blog Section ==================== */
+.blog-importance {
+  background: linear-gradient(135deg, var(--bg-cream) 0%, #fff 100%);
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: stretch;
+}
+.blog-info {
+  background: white;
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.blog-info h3 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.blog-info h3 i {
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+.benefit-item {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.benefit-item:last-child { border-bottom: none; }
+.benefit-num {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-gold);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.benefit-content h4 {
+  color: var(--primary);
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+.benefit-content p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.content-types {
+  display: grid;
+  gap: 1rem;
+}
+.content-type-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border-right: 4px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.content-type-card:hover {
+  transform: translateX(-5px);
+  box-shadow: var(--shadow-md);
+}
+.content-type-card h4 {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.content-type-card h4 i { color: var(--gold); }
+.content-type-card p {
+  font-size: 0.92rem;
+  color: var(--text-body);
+}
+.content-type-card .percent {
+  margin-right: auto;
+  background: var(--gradient-primary);
+  color: white;
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ==================== ROI Section ==================== */
+.roi {
+  background: var(--gradient-primary);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.roi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(162, 144, 104, 0.1) 0%, transparent 50%);
+}
+.roi .section-title { color: white; }
+.roi .section-subtitle { color: rgba(255,255,255,0.75); }
+.roi-table-wrap {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(162, 144, 104, 0.3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+.roi-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.roi-table th, .roi-table td {
+  padding: 1.2rem 1.5rem;
+  text-align: right;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.roi-table th {
+  background: rgba(162, 144, 104, 0.15);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--gold-light);
+}
+.roi-table td { font-size: 0.95rem; color: rgba(255,255,255,0.9); }
+.roi-table tr:hover td { background: rgba(255,255,255,0.04); }
+.roi-table .badge-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.roi-table .badge-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ==================== Final Section ==================== */
+.final-cta {
+  background: var(--bg-cream);
+  text-align: center;
+}
+.cta-card {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 4rem 2rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.2) 0%, transparent 50%);
+}
+.cta-card h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  position: relative;
+  z-index: 2;
+}
+.cta-card h2 span {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cta-card p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  position: relative;
+  z-index: 2;
+  line-height: 1.9;
+}
+.cta-quote {
+  background: rgba(255,255,255,0.05);
+  border-right: 4px solid var(--gold);
+  padding: 1.5rem 2rem;
+  margin: 2rem auto;
+  max-width: 700px;
+  text-align: right;
+  border-radius: var(--radius-md);
+  position: relative;
+  z-index: 2;
+}
+.cta-quote i {
+  color: var(--gold);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.cta-quote p {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: white;
+  margin: 0;
+}
+
+/* ==================== Footer ==================== */
+.footer {
+  background: var(--primary-dark);
+  color: rgba(255,255,255,0.7);
+  padding: 3rem 0 2rem;
+  text-align: center;
+  border-top: 3px solid var(--gold);
+}
+.footer-brand {
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+.footer p { font-size: 0.9rem; }
+.footer-meta {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ==================== Back to Top ==================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--gradient-gold);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(162, 144, 104, 0.5);
+}
+
+/* ==================== Animations ==================== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--primary-dark);
+    padding: 1rem;
+    gap: 0.3rem;
+    border-top: 1px solid rgba(162, 144, 104, 0.2);
+  }
+  .exec-grid, .blog-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .timeline::before { right: 25px; transform: none; }
+  .timeline-item, .timeline-item:nth-child(odd), .timeline-item:nth-child(even) {
+    width: 100%;
+    margin-right: 0;
+    padding: 0 0 2.5rem 0;
+    padding-right: 60px;
+    text-align: right;
+  }
+  .timeline-item:nth-child(even) {
+    padding-right: 60px;
+    padding-left: 0;
+  }
+  .timeline-item:nth-child(odd) .timeline-marker,
+  .timeline-item:nth-child(even) .timeline-marker {
+    right: 11px;
+    left: auto;
+  }
+  .timeline-item:nth-child(even) .timeline-card .duration { justify-content: flex-start; }
+  .timeline-item:nth-child(even) .timeline-card ul li { flex-direction: row; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 60px 0; }
+  .container { padding: 0 1rem; }
+  .hero { padding: 100px 1rem 60px; min-height: auto; }
+  .hero-stats { gap: 1rem; }
+  .stat-card { padding: 1.2rem 0.5rem; }
+  .stat-card .num { font-size: 1.8rem; }
+  .stat-card .label { font-size: 0.75rem; }
+  .section-header { margin-bottom: 2.5rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .tab-buttons { padding: 0.3rem; }
+  .tab-btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+  .defect-header { padding: 1rem 1.2rem; flex-wrap: wrap; }
+  .defect-title h3 { font-size: 1.05rem; }
+  .defect-toggle { font-size: 1.2rem; }
+  .defect-category.open .defect-body { padding: 0 1.2rem 1.5rem; }
+  .defect-item { padding: 1rem; flex-wrap: wrap; }
+  .roi-table th, .roi-table td { padding: 0.8rem 0.6rem; font-size: 0.82rem; }
+  .timeline-card { padding: 1.3rem; }
+  .cta-card { padding: 2.5rem 1.5rem; }
+  .cta-quote { padding: 1.2rem; }
+  .blog-info { padding: 1.5rem; }
+  .score-circle { width: 220px; height: 220px; }
+  .score-content .num { font-size: 3rem; }
+  .back-to-top { width: 42px; height: 42px; bottom: 20px; left: 20px; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .hero-meta { flex-direction: column; gap: 0.5rem; }
+  .nav-brand { font-size: 1.1rem; }
+  .nav-container { padding: 0 1rem; }
+  .section-tag { font-size: 0.8rem; padding: 0.3rem 1rem; }
+  .roi-table { font-size: 0.8rem; }
+  .roi-table th { font-size: 0.78rem; }
+}
+
+/* ==================== Print Styles ==================== */
+@media print {
+  .navbar, .scroll-indicator, .back-to-top, .reading-progress, .loader { display: none !important; }
+  body { background: white; color: black; }
+  .hero { min-height: auto; padding: 2rem; page-break-after: always; }
+  section { padding: 1.5rem 0; page-break-inside: avoid; }
+  .card, .feature-card, .timeline-card, .defect-category { box-shadow: none !important; border: 1px solid #ddd; }
+  .roadmap, .roi { background: white !important; color: black !important; }
+  .roadmap *, .roi * { color: black !important; }
+  .defect-category.open .defect-body { max-height: none !important; padding: 0 2rem 2rem !important; }
+  .defect-body { max-height: none !important; padding: 0 2rem 2rem !important; }
+  .tab-content { display: block !important; }
+}
+
+/* ==================== Reduced Motion ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">EJADAH</div>
+    <div class="loader-bar"></div>
+    <p style="margin-top:1.2rem;color:rgba(255,255,255,0.6);font-size:0.9rem;">جاري تحميل التقرير...</p>
+  </div>
+</div>
+
+<!-- Reading Progress -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-brand"><i class="fas fa-chart-line"></i> تقرير إجادة</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#executive">الملخص</a></li>
+      <li><a href="#analysis">التحليل</a></li>
+      <li><a href="#defects">العيوب</a></li>
+      <li><a href="#roadmap">خطة التطوير</a></li>
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#blog">المدونة</a></li>
+      <li><a href="#roi">العائد</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-shield-halved"></i>
+      <span>تقرير تحليلي احترافي شامل</span>
+    </div>
+    <h1>تحليل استراتيجي عميق لموقع<br><span class="gold-text">شركة إجادة المهنية</span></h1>
+    <p class="lead">
+      تقرير متكامل يكشف نقاط القوة، يُشخّص العيوب الجوهرية، ويرسم خارطة طريق تطويرية واضحة لتحويل الموقع من
+      منصة إطلاق مبدئية إلى مرجع رقمي رائد في القطاع العقاري السعودي
+    </p>
+    <div class="hero-meta">
+      <div><i class="fas fa-globe"></i> ejadah-sa.com</div>
+      <div><i class="fas fa-calendar-day"></i> 26 أبريل 2026</div>
+      <div><i class="fas fa-tag"></i> الإصدار 1.0</div>
+      <div><i class="fas fa-user-tie"></i> للعرض على الإدارة التنفيذية</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card"><span class="num" data-target="65">0</span><span class="label">عيب تم رصده</span></div>
+      <div class="stat-card"><span class="num" data-target="40">0</span><span class="label">اقتراح احترافي</span></div>
+      <div class="stat-card"><span class="num" data-target="15">0</span><span class="label">ميزة جديدة مقترحة</span></div>
+      <div class="stat-card"><span class="num" data-target="4">0</span><span class="label">مراحل تطوير</span></div>
+    </div>
+  </div>
+  <a href="#executive" class="scroll-indicator"><i class="fas fa-chevron-down"></i></a>
+</header>
+
+<!-- Executive Summary -->
+<section class="executive" id="executive">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">الملخص التنفيذي</span>
+      <h2 class="section-title">نظرة شاملة على الواقع الحالي</h2>
+      <p class="section-subtitle">قبل الغوص في التفاصيل، إليكم خلاصة المشهد الحالي للموقع وما الذي يحتاجه فعلاً</p>
+    </div>
+    <div class="exec-grid">
+      <div class="exec-text animate-on-scroll">
+        <h3><i class="fas fa-bullseye" style="color:var(--gold);margin-left:0.5rem;"></i> الواقع الحالي بصراحة</h3>
+        <p>
+          موقع شركة "إجادة المهنية" يمتلك <strong style="color:var(--primary);">هوية بصرية احترافية</strong> وتموضعاً مهنياً جيداً يعكس عراقة الشركة وتاريخها الممتد لأكثر من 20 عاماً في السوق العقاري السعودي. ومع ذلك، فإن التحليل العميق كشف أن الموقع
+          <strong style="color:var(--danger);">في حالته الراهنة هو منصة إطلاق مبدئية (MVP)</strong>
+          وليس موقعاً مكتملاً جاهزاً لتمثيل شركة بحجم وسمعة إجادة.
+        </p>
+        <p>
+          الموقع يعاني من <strong style="color:var(--danger);">فجوات حرجة</strong> في طبقة الـ SEO الفنية، وأداء بطيء جداً (وقت تحميل يتجاوز 30 ثانية)، ومشكلات في تجربة المستخدم، إضافة إلى بقايا نصوص نموذجية (Lorem Ipsum) في صفحة المشاريع وشهادات عملاء متطابقة الكلمات تضر بالمصداقية.
+        </p>
+        <p>
+          الخبر الإيجابي: <strong style="color:var(--success);">معظم هذه المشكلات قابلة للحل خلال 30-60 يوماً</strong>
+          بتكلفة معقولة، ومع التنفيذ السليم سيتحول الموقع إلى أداة جذب وتحويل قوية تواكب طموح الشركة في التموضع كمرجع عقاري رقمي رائد.
+        </p>
+      </div>
+      <div class="animate-on-scroll" style="display:flex;justify-content:center;">
+        <div class="score-circle" id="scoreCircle">
+          <svg viewBox="0 0 280 280">
+            <defs>
+              <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A29068"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+            </defs>
+            <circle class="bg-circle" cx="140" cy="140" r="120"/>
+            <circle class="progress-circle" cx="140" cy="140" r="120"/>
+          </svg>
+          <div class="score-content">
+            <div><span class="num">5.5</span><span class="max">/10</span></div>
+            <span class="label">التقييم العام للموقع</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tabs Analysis Section -->
+<section class="tabs" id="analysis">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">التحليل المتعدد الأبعاد</span>
+      <h2 class="section-title">تشخيص دقيق من 6 زوايا مختلفة</h2>
+      <p class="section-subtitle">لا يمكن تطوير موقع دون فهم جميع جوانبه. إليكم تحليلاً متكاملاً يغطي كل بُعد بعمق</p>
+    </div>
+
+    <div class="tab-buttons animate-on-scroll" role="tablist">
+      <button class="tab-btn active" data-tab="marketing"><i class="fas fa-bullhorn"></i> التسويقية</button>
+      <button class="tab-btn" data-tab="technical"><i class="fas fa-microchip"></i> التقنية</button>
+      <button class="tab-btn" data-tab="ux"><i class="fas fa-mobile-screen"></i> تجربة المستخدم</button>
+      <button class="tab-btn" data-tab="responsive"><i class="fas fa-display"></i> التوافق مع الشاشات</button>
+      <button class="tab-btn" data-tab="seo"><i class="fas fa-magnifying-glass-chart"></i> محركات البحث</button>
+      <button class="tab-btn" data-tab="ai"><i class="fas fa-robot"></i> الذكاء الاصطناعي</button>
+    </div>
+
+    <!-- Marketing Tab -->
+    <div class="tab-content active" id="marketing">
+      <div class="cards-grid">
+        <div class="card gold animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-list-check"></i></div>
+          <h3>وضوح الخدمات</h3>
+          <p>الشركة تقدم 7 خدمات عقارية متكاملة، لكن العرض الحالي سطحي:</p>
+          <ul>
+            <li>3 صفحات خدمات مفقودة بالكامل من القائمة</li>
+            <li>غياب شرح المنهجية ومدة التنفيذ</li>
+            <li>لا توجد باقات تسعير أو حتى تقديرات</li>
+            <li>عدم إبراز شهادات الاعتماد المهني</li>
+          </ul>
+        </div>
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-triangle-exclamation"></i></div>
+          <h3>كوارث المحتوى</h3>
+          <p>اكتُشفت مشكلات حرجة تضر بالمصداقية بشكل بالغ:</p>
+          <ul>
+            <li>بقايا نصوص قالب Lorem Ipsum في صفحة المشاريع</li>
+            <li>شهادات عملاء بنفس الكلمات المتطابقة حرفياً</li>
+            <li>أسماء عملاء كـ "إسم العميل" لم يتم استبدالها</li>
+            <li>مشروع في النرويج لا علاقة له بالشركة</li>
+            <li>أخطاء إملائية في "إفتتاح" و"إهتمامك"</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>دعوات الإجراء (CTA)</h3>
+          <p>تنوع جيد لكن يفتقر للذكاء التسويقي:</p>
+          <ul>
+            <li>لا يوجد CTA لطلب عرض سعر فوري</li>
+            <li>لا يوجد نموذج WhatsApp مدمج</li>
+            <li>لا يوجد حجز اجتماعات إلكتروني</li>
+            <li>غياب عرض مجاني (تقدير قيمة عقارك)</li>
+            <li>الـ CTAs بنفس اللون لا تمييز بصري</li>
+          </ul>
+        </div>
+        <div class="card success animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-circle-check"></i></div>
+          <h3>نقاط القوة</h3>
+          <p>رغم العيوب، يوجد عناصر إيجابية يجب البناء عليها:</p>
+          <ul>
+            <li>هوية بصرية محترمة (الكحلي + الذهبي)</li>
+            <li>شعار قوي وعبارة "لأن التفاصيل تهم"</li>
+            <li>خط DIN العربي احترافي</li>
+            <li>وجود مكتبين في الرياض وجدة</li>
+            <li>شركاء موثوقون (روشن، إنفاذ، تقييم)</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-quote-right"></i></div>
+          <h3>الثقة والمصداقية</h3>
+          <p>ضعف ملحوظ في عناصر بناء الثقة:</p>
+          <ul>
+            <li>غياب رقم الترخيص المهني</li>
+            <li>لا يوجد ذكر للاعتمادات الرسمية</li>
+            <li>غياب شعارات العملاء الحقيقيين</li>
+            <li>لا توجد إعلامية أو تغطيات صحفية</li>
+            <li>بورتفوليو فيه 3 مشاريع فقط بنصوص ناقصة</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>التمايز التنافسي</h3>
+          <p>الشركة تذكر 20+ سنة خبرة لكن لا تستثمرها:</p>
+          <ul>
+            <li>لا توجد قصة الشركة (Story Telling)</li>
+            <li>غياب جدول "لماذا إجادة وليس غيرها؟"</li>
+            <li>إنجازات حصرية غير مذكورة</li>
+            <li>لا يوجد فيديو تعريفي</li>
+            <li>الشعارات لا تترجم إلى محاور محتوى</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Tab -->
+    <div class="tab-content" id="technical">
+      <div class="cards-grid">
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-gauge-high"></i></div>
+          <h3>كارثة الأداء</h3>
+          <p>الموقع بطيء لدرجة كارثية بسبب:</p>
+          <ul>
+            <li>وقت تحميل كامل: 30+ ثانية (FCP عند 28 ثانية)</li>
+            <li>200 طلب HTTP وحجم 6.87 MB</li>
+            <li>47 ملف CSS و66 ملف JavaScript</li>
+            <li>فيديو Untitled-design.mp4 يستغرق 20 ثانية</li>
+            <li>TTFB يبلغ 1.10 ثانية (المطلوب < 0.6)</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-cubes"></i></div>
+          <h3>البنية التقنية</h3>
+          <p>WordPress مع Elementor و Nordic Theme:</p>
+          <ul>
+            <li>WordPress 6.9.4 + PHP 8.4.19 (محدّث)</li>
+            <li>Elementor 3.35.3 + إضافات متعددة</li>
+            <li>WPML مثبّت لكن غير مهيأ بشكل صحيح</li>
+            <li>Apache يدعم HTTP/2 لكن غير مفعّل افتراضياً</li>
+            <li>غياب CDN كلياً</li>
+          </ul>
+        </div>
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-shield-virus"></i></div>
+          <h3>ثغرات أمنية</h3>
+          <p>عدة ثغرات تحتاج معالجة عاجلة:</p>
+          <ul>
+            <li>X-Powered-By: PHP/8.4.19 مكشوف للهاكرز</li>
+            <li>xmlrpc.php مكشوف (هدف لهجمات DDoS)</li>
+            <li>REST API كامل مكشوف</li>
+            <li>غياب رؤوس HSTS, CSP, X-Frame-Options</li>
+            <li>رابط /author/admin/ يكشف اسم المستخدم الإداري</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-image"></i></div>
+          <h3>الصور والوسائط</h3>
+          <p>إدارة سيئة لأصول الموقع:</p>
+          <ul>
+            <li>131 صورة في الصفحة الرئيسية</li>
+            <li>27% فقط من الصور بـ Lazy Loading</li>
+            <li>WebP محدود جداً (6 إشارات فقط)</li>
+            <li>أسماء صور كـ "partners-01-c5b4514d" وليست وصفية</li>
+            <li>23 صورة بدون alt text فعلي</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-link"></i></div>
+          <h3>بنية الروابط</h3>
+          <p>روابط بصيغة percent-encoding غير قابلة للقراءة:</p>
+          <ul>
+            <li>روابط بصيغة %d8%a7%d9%84... للعناوين العربية</li>
+            <li>صعوبة المشاركة على واتساب وتويتر</li>
+            <li>يضعف معدل النقر (CTR) في نتائج البحث</li>
+            <li>لا تستفيد من الكلمات المفتاحية بصرياً</li>
+          </ul>
+        </div>
+        <div class="card success animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-check-double"></i></div>
+          <h3>ما هو جيد تقنياً</h3>
+          <p>عناصر تقنية إيجابية يبنى عليها:</p>
+          <ul>
+            <li>HTTPS مفعّل وشهادة SSL صالحة</li>
+            <li>WordPress محدّث لأحدث إصدار</li>
+            <li>PHP 8.4.19 (نسخة حديثة)</li>
+            <li>وجود robots.txt و sitemap.xml</li>
+            <li>دعم RTL للعربية يعمل بشكل صحيح</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- UX Tab -->
+    <div class="tab-content" id="ux">
+      <div class="cards-grid">
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-bug"></i></div>
+          <h3>عيوب جوهرية في DOM</h3>
+          <p>مشاكل تقنية بصرية تربك المستخدم:</p>
+          <ul>
+            <li>عناصر القائمة مكررة: "الرئيسيةالرئيسية"</li>
+            <li>قارئات الشاشة تقرأ النص مرتين</li>
+            <li>الـ Tab Navigation مرتبك</li>
+            <li>زر "إرسل" بفراغات وأسطر فارغة</li>
+            <li>placeholder للبحث بالإنجليزية في موقع عربي</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-bars"></i></div>
+          <h3>التنقل والملاحة</h3>
+          <p>قرارات تصميمية غير موفقة:</p>
+          <ul>
+            <li>القائمة مخفية خلف هامبرغر حتى على ديسكتوب 1440px+</li>
+            <li>عدد نقرات كبير للوصول للخدمات</li>
+            <li>لا يوجد Breadcrumbs نهائياً</li>
+            <li>لا توجد أيقونة بحث ظاهرة في الهيدر</li>
+            <li>زر "العودة للأعلى" يظهر دائماً</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-square-poll-vertical"></i></div>
+          <h3>الـ CTAs والأزرار</h3>
+          <p>غياب التمييز البصري للإجراءات:</p>
+          <ul>
+            <li>كل الـ CTAs بنفس اللون الكحلي</li>
+            <li>لا يوجد زر Primary بارز ذهبي</li>
+            <li>"سجل اهتمامك" غامض دون توضيح</li>
+            <li>زر WhatsApp غير موجود نهائياً</li>
+            <li>لا يوجد Sticky CTA على الموبايل</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-pen-to-square"></i></div>
+          <h3>نماذج التواصل</h3>
+          <p>Contact Form 7 منفذ بشكل سيء:</p>
+          <ul>
+            <li>لا يوجد &lt;label&gt; مرتبط بأي input</li>
+            <li>الاعتماد فقط على placeholder</li>
+            <li>لا توجد HTML5 validation حقيقية</li>
+            <li>لا توجد رسالة تأكيد بصرية بعد الإرسال</li>
+            <li>عدد الحقول المطلوبة كثير</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-palette"></i></div>
+          <h3>الهوية البصرية</h3>
+          <p>غياب نظام تصميم منضبط:</p>
+          <ul>
+            <li>38 لون مختلف مستخدم في الموقع</li>
+            <li>28 حجم خط مختلف (المتوقع 6-8)</li>
+            <li>عدم تناسق في حواف وأحجام الأزرار</li>
+            <li>أيقونات غير متوحدة الستايل</li>
+            <li>شاشة Loader طويلة تحبط المستخدم</li>
+          </ul>
+        </div>
+        <div class="card success animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-thumbs-up"></i></div>
+          <h3>إيجابيات بصرية</h3>
+          <p>عناصر ممتازة في التصميم:</p>
+          <ul>
+            <li>تصميم مؤسسي محترم (كحلي + ذهبي)</li>
+            <li>ألوان رصينة تليق بقطاع العقارات</li>
+            <li>صور جوية احترافية لجدة والرياض</li>
+            <li>شعارات الشركاء معروضة بشكل احترافي</li>
+            <li>استخدام جيد للمساحات في معظم الأقسام</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Tab -->
+    <div class="tab-content" id="responsive">
+      <div class="cards-grid">
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-mobile-screen-button"></i></div>
+          <h3>الموبايل (320-768px)</h3>
+          <p>مشاكل خطيرة في تجربة الموبايل:</p>
+          <ul>
+            <li>maximum-scale=1 يمنع التكبير (انتهاك WCAG)</li>
+            <li>Touch targets بحجم 42×18px (المطلوب 44×44)</li>
+            <li>النصوص الكبيرة تُقطع وتمتد خارج الشاشة</li>
+            <li>صورة الهيرو بدون art direction خاص</li>
+            <li>عرض كامل بدون container منظم</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-tablet-screen-button"></i></div>
+          <h3>التابلت (768-1024px)</h3>
+          <p>تشترك مع الموبايل في المشاكل:</p>
+          <ul>
+            <li>القائمة مخفية كذلك خلف هامبرغر</li>
+            <li>بعض الشبكات تنهار إلى عمود واحد</li>
+            <li>Navigation غير مُحسّن للتابلت</li>
+            <li>الفورم يبدو ضعيف على هذا المقاس</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-laptop"></i></div>
+          <h3>اللابتوب (1024-1440px)</h3>
+          <p>الديسكتوب يعاني أيضاً:</p>
+          <ul>
+            <li>القائمة الرئيسية مخفية بدون مبرر</li>
+            <li>عرض كامل بدون container max-width</li>
+            <li>إخفاء التنقل قرار غير موفق</li>
+            <li>نصوص كبيرة جداً تتجاوز الـ Viewport</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-display"></i></div>
+          <h3>الشاشات الكبيرة (1440px+)</h3>
+          <p>غياب التحسين للشاشات الواسعة:</p>
+          <ul>
+            <li>نصوص مقطوعة من اليمين/اليسار</li>
+            <li>غياب حد أقصى مدروس للعرض</li>
+            <li>المحتوى يمتد بشكل غير منسجم</li>
+            <li>مساحات بيضاء فارغة كبيرة عمودياً</li>
+          </ul>
+        </div>
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-tv"></i></div>
+          <h3>شاشات 4K (2560px+)</h3>
+          <p>غير مأخوذة في الاعتبار نهائياً:</p>
+          <ul>
+            <li>لا توجد ميديا كويريز لها</li>
+            <li>المحتوى يبقى صغيراً في المنتصف</li>
+            <li>فراغ كبير على الجانبين</li>
+            <li>تجربة سيئة على شاشات العرض الكبيرة</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-universal-access"></i></div>
+          <h3>إمكانية الوصول</h3>
+          <p>مخالفات WCAG 2.1 متعددة:</p>
+          <ul>
+            <li>لا يوجد &lt;h1&gt; على الصفحة الرئيسية</li>
+            <li>هرمية العناوين مكسورة (يبدأ بـ H3)</li>
+            <li>لا يوجد Skip Link للمحتوى الرئيسي</li>
+            <li>23 صورة بدون alt text وصفي</li>
+            <li>prefers-reduced-motion غير مفعّل</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO Tab -->
+    <div class="tab-content" id="seo">
+      <div class="cards-grid">
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-skull-crossbones"></i></div>
+          <h3>كوارث SEO تقنية</h3>
+          <p>غياب أركان SEO الأساسية:</p>
+          <ul>
+            <li>0 وسم &lt;h1&gt; في كل صفحات الموقع</li>
+            <li>0 meta description في أي صفحة</li>
+            <li>لا توجد إضافة Yoast/Rank Math/AIOSEO</li>
+            <li>غياب تام لعلامات Open Graph</li>
+            <li>غياب Twitter Cards</li>
+          </ul>
+        </div>
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-code"></i></div>
+          <h3>غياب البيانات المنظمة</h3>
+          <p>0 Schema Markup في الموقع كله:</p>
+          <ul>
+            <li>لا Schema لـ Organization</li>
+            <li>لا Schema لـ RealEstateAgent</li>
+            <li>لا Schema لـ LocalBusiness</li>
+            <li>لا Schema لـ Service لكل خدمة</li>
+            <li>لا Schema لـ FAQ أو HowTo</li>
+            <li>لا Schema لـ BreadcrumbList</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-language"></i></div>
+          <h3>تعدد اللغات معطل</h3>
+          <p>WPML مثبّت لكن لا يعمل بشكل صحيح:</p>
+          <ul>
+            <li>لا توجد علامات hreflang</li>
+            <li>زر تبديل اللغة EN موجود لكن غير فعّال</li>
+            <li>محتوى مزدوج بدون توجيه Google</li>
+            <li>خسارة فهرسة لجمهور أجنبي</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-sitemap"></i></div>
+          <h3>مشاكل خرائط الموقع</h3>
+          <p>Sitemap مزدوج ومرتبك:</p>
+          <ul>
+            <li>ملفان متوازيان: /wp-sitemap.xml و /sitemap.xml</li>
+            <li>الثاني خارجي وليس مولّد ديناميكياً</li>
+            <li>روابط /author/admin/ ضمن المُفهرس (خطأ)</li>
+            <li>توقيتات lastmod كلها متطابقة</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-location-dot"></i></div>
+          <h3>SEO المحلي ضعيف</h3>
+          <p>غياب تام للسيو المحلي السعودي:</p>
+          <ul>
+            <li>لا يوجد ربط بـ Google Business Profile</li>
+            <li>عنوان فيزيائي ناقص (لا شارع/حي/رمز بريدي)</li>
+            <li>ساعات العمل غير منظمة كـ Schema</li>
+            <li>لا توجد خريطة Google مدمجة</li>
+            <li>لا توجد Citations في الدلائل المحلية</li>
+          </ul>
+        </div>
+        <div class="card success animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-rotate"></i></div>
+          <h3>الفرص الذهبية</h3>
+          <p>إمكانيات هائلة لتحسين سريع:</p>
+          <ul>
+            <li>تثبيت Rank Math ينقل الموقع نقلة كبيرة</li>
+            <li>إضافة Schema = ظهور في Featured Snippets</li>
+            <li>الكلمات العقارية بمنافسة معتدلة</li>
+            <li>الكلمات المحلية (تقييم جدة) قابلة للتصدر</li>
+            <li>إصلاح بسيط = +50% زيارات في 90 يوم</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Tab -->
+    <div class="tab-content" id="ai">
+      <div class="cards-grid">
+        <div class="card danger animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-robot"></i></div>
+          <h3>غياب llms.txt و GEO</h3>
+          <p>الموقع غير مهيأ لمحركات الذكاء الاصطناعي:</p>
+          <ul>
+            <li>/llms.txt → 404 (غير موجود)</li>
+            <li>/llms-full.txt → غير موجود</li>
+            <li>/ai.txt → غير موجود</li>
+            <li>/.well-known/ai-plugin.json → غير موجود</li>
+            <li>غياب تام لـ GEO (Generative Engine Optimization)</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-circle-question"></i></div>
+          <h3>AEO ضعيف جداً</h3>
+          <p>محتوى غير مهيأ لمحركات الإجابة:</p>
+          <ul>
+            <li>غياب FAQ Schema</li>
+            <li>غياب HowTo Schema</li>
+            <li>محتوى داخل عناصر Elementor بصرية معقدة</li>
+            <li>صعوبة استخراج الإجابات من الكود</li>
+            <li>عدم وجود قسم FAQ صريح</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-brain"></i></div>
+          <h3>توقع الظهور في AI</h3>
+          <p>المتوقع حالياً في ChatGPT/Gemini/Perplexity:</p>
+          <ul>
+            <li>غياب البيانات المنظمة = صعوبة فهم النشاط</li>
+            <li>غياب وصف الميتا = لا ملخص جاهز</li>
+            <li>غياب H1 = ربكة في التحليل الدلالي</li>
+            <li>محتوى مدفون = أصعب على الـ crawler</li>
+            <li>غياب E-E-A-T = درجة ثقة منخفضة</li>
+          </ul>
+        </div>
+        <div class="card warning animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-spider"></i></div>
+          <h3>robots.txt للذكاء الاصطناعي</h3>
+          <p>غياب التحكم في زواحف AI:</p>
+          <ul>
+            <li>لا قواعد لـ GPTBot</li>
+            <li>لا قواعد لـ ClaudeBot</li>
+            <li>لا قواعد لـ PerplexityBot</li>
+            <li>لا قواعد لـ Google-Extended</li>
+            <li>الموقع لا يتحكم بمن يقرأ محتواه</li>
+          </ul>
+        </div>
+        <div class="card success animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-rocket"></i></div>
+          <h3>الفرصة الاستراتيجية</h3>
+          <p>تطبيق GEO يعطي ميزة تنافسية:</p>
+          <ul>
+            <li>سوق GEO سعودي شبه فارغ حالياً</li>
+            <li>إنشاء llms.txt يضع إجادة كرائد رقمي</li>
+            <li>محتوى مهيكل = ظهور في إجابات AI</li>
+            <li>السبق على المنافسين بـ 12-24 شهر</li>
+            <li>توليد leads من قنوات جديدة كلياً</li>
+          </ul>
+        </div>
+        <div class="card animate-on-scroll">
+          <div class="card-icon"><i class="fas fa-microscope"></i></div>
+          <h3>E-E-A-T الذكاء الاصطناعي</h3>
+          <p>عوامل الخبرة والثقة المطلوبة:</p>
+          <ul>
+            <li>غياب صفحات الكتّاب (Author pages)</li>
+            <li>لا يوجد توقيع كاتب على المقالات</li>
+            <li>غياب اعتمادات مهنية موثقة</li>
+            <li>غياب روابط LinkedIn للفريق</li>
+            <li>غياب الاستشهادات والمصادر</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Defects Section -->
+<section class="defects-section" id="defects">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag" style="background:linear-gradient(135deg,#dc2626,#f87171);">العيوب المرصودة</span>
+      <h2 class="section-title">قائمة العيوب مرتبة حسب الخطورة</h2>
+      <p class="section-subtitle">65 عيباً تم رصدها بالتفصيل، مصنّفة بحسب الأولوية لتحديد ما يجب علاجه أولاً</p>
+    </div>
+
+    <div class="defect-categories">
+      <!-- Critical -->
+      <div class="defect-category open animate-on-scroll">
+        <div class="defect-header" onclick="toggleDefect(this)">
+          <div class="defect-priority"><i class="fas fa-fire"></i></div>
+          <div class="defect-title">
+            <h3>عيوب حرجة (يجب معالجتها فوراً)</h3>
+            <small>قد تضر بالمصداقية والترتيب في Google خلال أيام</small>
+          </div>
+          <span class="defect-count">10 عيوب</span>
+          <span class="defect-toggle"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="defect-body">
+          <div class="defect-list">
+            <div class="defect-item"><span class="defect-num">1</span><div class="defect-text"><strong>بقايا Lorem Ipsum في صفحة المشاريع</strong>نصوص نموذجية عربية مثل "هذا النص هو مثال لنص يمكن أن يستبدل" + أسماء عملاء بصيغة "إسم العميل" — يجب إزالتها خلال 24 ساعة.</div></div>
+            <div class="defect-item"><span class="defect-num">2</span><div class="defect-text"><strong>شهادات عملاء متطابقة الكلمات</strong>4 شهادات بنفس النص "شركة رائعة في خدماتها المقدمة" — تبدو وهمية وتؤذي المصداقية بشكل بالغ.</div></div>
+            <div class="defect-item"><span class="defect-num">3</span><div class="defect-text"><strong>غياب &lt;h1&gt; في كل الصفحات</strong>0 وسم h1 على الصفحة الرئيسية، صفحة من نحن، وصفحة الخدمات — كارثة لـ SEO ومحركات AI.</div></div>
+            <div class="defect-item"><span class="defect-num">4</span><div class="defect-text"><strong>غياب meta description</strong>لا توجد أوصاف ميتا في أي صفحة — يقلل CTR في نتائج البحث بنسبة 50%+.</div></div>
+            <div class="defect-item"><span class="defect-num">5</span><div class="defect-text"><strong>غياب أي بيانات منظمة (Schema)</strong>0 Organization, 0 LocalBusiness, 0 RealEstateAgent — يحرم الموقع من Knowledge Panel ونتائج AI.</div></div>
+            <div class="defect-item"><span class="defect-num">6</span><div class="defect-text"><strong>أداء كارثي (30+ ثانية تحميل)</strong>FCP عند 28 ثانية، 200 طلب، 6.87 MB — يفقد 90% من زوار الموبايل قبل أن يروا المحتوى.</div></div>
+            <div class="defect-item"><span class="defect-num">7</span><div class="defect-text"><strong>maximum-scale=1 يمنع التكبير على الموبايل</strong>انتهاك صريح لمعيار WCAG 2.1 (Success Criterion 1.4.4) — يضر بكبار السن وذوي الاحتياجات.</div></div>
+            <div class="defect-item"><span class="defect-num">8</span><div class="defect-text"><strong>3 صفحات خدمات مفقودة بالكامل</strong>الدراسات وذكاء الأعمال، إدارة المرافق، إدارة المحافظ الاستثمارية — موجودة في القائمة لكن صفحاتها غير منشأة.</div></div>
+            <div class="defect-item"><span class="defect-num">9</span><div class="defect-text"><strong>تكرار عناصر القائمة في DOM</strong>"الرئيسيةالرئيسية" "من نحنمن نحن" — قارئات الشاشة تقرأها مرتين، Tab Navigation مشوش.</div></div>
+            <div class="defect-item"><span class="defect-num">10</span><div class="defect-text"><strong>كشف اسم المستخدم الإداري</strong>رابط /author/admin/ في sitemap — هدف سهل لهجمات Brute Force على لوحة WordPress.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- High -->
+      <div class="defect-category high animate-on-scroll">
+        <div class="defect-header" onclick="toggleDefect(this)">
+          <div class="defect-priority"><i class="fas fa-triangle-exclamation"></i></div>
+          <div class="defect-title">
+            <h3>عيوب عالية الأولوية (خلال 30 يوماً)</h3>
+            <small>تحسينات ضرورية للأداء والمصداقية</small>
+          </div>
+          <span class="defect-count">15 عيباً</span>
+          <span class="defect-toggle"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="defect-body">
+          <div class="defect-list">
+            <div class="defect-item"><span class="defect-num">11</span><div class="defect-text"><strong>غياب Open Graph و Twitter Cards</strong>المشاركة على واتساب وتويتر تظهر بدون صورة أو عنوان جذاب — يقلل النقرات بشدة.</div></div>
+            <div class="defect-item"><span class="defect-num">12</span><div class="defect-text"><strong>غياب hreflang</strong>WPML مثبّت لكن لا ينتج علامات hreflang — Google يحتار في توجيه الجمهور المستهدف.</div></div>
+            <div class="defect-item"><span class="defect-num">13</span><div class="defect-text"><strong>غياب الترخيص المهني والاعتمادات</strong>لا يوجد رقم ترخيص هيئة التقييم، لا يوجد ذكر لاعتماد فال أو الهيئة العامة للعقار.</div></div>
+            <div class="defect-item"><span class="defect-num">14</span><div class="defect-text"><strong>روابط 404 للصفحات الإنجليزية</strong>/about, /services, /contact ترجع 404 — يربك الزائر القادم من Google.</div></div>
+            <div class="defect-item"><span class="defect-num">15</span><div class="defect-text"><strong>ضعف نوعية alt text</strong>"partners-01-c5b4514d" بدلاً من نصوص عربية وصفية — هدر فرصة SEO ضخمة.</div></div>
+            <div class="defect-item"><span class="defect-num">16</span><div class="defect-text"><strong>Lazy Loading غير مفعّل</strong>27% فقط من 131 صورة مفعّل عليها التحميل الكسول — يُبطئ الموقع بشدة.</div></div>
+            <div class="defect-item"><span class="defect-num">17</span><div class="defect-text"><strong>47 ملف CSS + 66 ملف JS</strong>يحتاج دمج وضغط (WP Rocket / FlyingPress) — تخفيض 80% من الطلبات.</div></div>
+            <div class="defect-item"><span class="defect-num">18</span><div class="defect-text"><strong>غياب CDN</strong>كل الموارد من خادم واحد — يبطئ المستخدمين خارج المنطقة، Cloudflare مجاني يكفي.</div></div>
+            <div class="defect-item"><span class="defect-num">19</span><div class="defect-text"><strong>غياب رؤوس الأمان</strong>HSTS, CSP, X-Frame-Options, Referrer-Policy — موقع مكشوف لهجمات XSS و Clickjacking.</div></div>
+            <div class="defect-item"><span class="defect-num">20</span><div class="defect-text"><strong>X-Powered-By: PHP/8.4.19 ظاهر</strong>يكشف نسخة PHP للهاكرز — يجب إخفاؤه عبر php.ini.</div></div>
+            <div class="defect-item"><span class="defect-num">21</span><div class="defect-text"><strong>xmlrpc.php و REST API مكشوفان</strong>أهداف معروفة لهجمات DDoS و Brute Force — يجب تعطيلهما أو تقييدهما.</div></div>
+            <div class="defect-item"><span class="defect-num">22</span><div class="defect-text"><strong>القائمة مخفية على الديسكتوب</strong>زر هامبرغر حتى على شاشات 1440px+ — يخالف توقعات المستخدم ويزيد النقرات.</div></div>
+            <div class="defect-item"><span class="defect-num">23</span><div class="defect-text"><strong>غياب Breadcrumbs</strong>للموقع المؤسسي ذي التسلسل الهرمي — نقص جوهري للتنقل وللـ SEO.</div></div>
+            <div class="defect-item"><span class="defect-num">24</span><div class="defect-text"><strong>placeholder بالإنجليزية للبحث</strong>"Search here..." في موقع عربي — تفصيل صغير لكنه يكشف عن إهمال.</div></div>
+            <div class="defect-item"><span class="defect-num">25</span><div class="defect-text"><strong>نصوص عربية مقطوعة</strong>"ل العوائد بأعلى معايير الاحترافية" تظهر مقطوعة — مشكلة overflow أفقية.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medium -->
+      <div class="defect-category medium animate-on-scroll">
+        <div class="defect-header" onclick="toggleDefect(this)">
+          <div class="defect-priority"><i class="fas fa-circle-info"></i></div>
+          <div class="defect-title">
+            <h3>عيوب متوسطة الأولوية (خلال 60-90 يوماً)</h3>
+            <small>تحسينات تعزز الجودة وتجربة المستخدم</small>
+          </div>
+          <span class="defect-count">20 عيباً</span>
+          <span class="defect-toggle"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="defect-body">
+          <div class="defect-list">
+            <div class="defect-item"><span class="defect-num">26</span><div class="defect-text"><strong>المدونة بمقالة واحدة فقط</strong>افتتاح الموقع بتاريخ 13 أبريل — لم يتم بناء محتوى متراكم بعد.</div></div>
+            <div class="defect-item"><span class="defect-num">27</span><div class="defect-text"><strong>غياب FAQ في صفحات الخدمات</strong>يحرم الموقع من Featured Snippets في Google ومن إجابات AI.</div></div>
+            <div class="defect-item"><span class="defect-num">28</span><div class="defect-text"><strong>غياب llms.txt للذكاء الاصطناعي</strong>المعيار الجديد من Anthropic لتقديم المحتوى لـ Claude/ChatGPT.</div></div>
+            <div class="defect-item"><span class="defect-num">29</span><div class="defect-text"><strong>روابط URL بـ percent-encoding</strong>صعبة القراءة عند المشاركة وتقلل CTR.</div></div>
+            <div class="defect-item"><span class="defect-num">30</span><div class="defect-text"><strong>WPML معطل عملياً</strong>مثبّت لكن لا ينتج hreflang — يجب إصلاحه أو استبداله.</div></div>
+            <div class="defect-item"><span class="defect-num">31</span><div class="defect-text"><strong>غياب أزرار WhatsApp</strong>أكثر طريقة تواصل مفضلة في السعودية غير موجودة.</div></div>
+            <div class="defect-item"><span class="defect-num">32</span><div class="defect-text"><strong>غياب فيديو تعريفي</strong>60-90 ثانية تعرّف بالشركة — تضاعف الثقة 3 مرات.</div></div>
+            <div class="defect-item"><span class="defect-num">33</span><div class="defect-text"><strong>غياب إنفوجرافيك</strong>للخدمات المعقدة كالتقييم العقاري والمحافظ.</div></div>
+            <div class="defect-item"><span class="defect-num">34</span><div class="defect-text"><strong>38 لون و28 حجم خط</strong>غياب Design System منضبط — يدل على غياب نظام تصميم.</div></div>
+            <div class="defect-item"><span class="defect-num">35</span><div class="defect-text"><strong>شاشة Loader طويلة</strong>تحبط المستخدم في الانطباع الأول — يجب استبدالها بـ Skeleton.</div></div>
+            <div class="defect-item"><span class="defect-num">36</span><div class="defect-text"><strong>Footer ناقص جداً</strong>لا عنوان كامل، لا ساعات عمل، لا Newsletter، لا سياسة خصوصية.</div></div>
+            <div class="defect-item"><span class="defect-num">37</span><div class="defect-text"><strong>prefers-reduced-motion غير مفعّل</strong>الأنيميشنات تعمل دائماً — يضر بذوي الحساسية الحركية.</div></div>
+            <div class="defect-item"><span class="defect-num">38</span><div class="defect-text"><strong>placeholder كبديل عن label</strong>يختفي عند الكتابة — مشكلة UX و Accessibility.</div></div>
+            <div class="defect-item"><span class="defect-num">39</span><div class="defect-text"><strong>WebP محدود جداً</strong>6 صور فقط بـ WebP، الباقي JPG/PNG — يضاعف حجم النقل.</div></div>
+            <div class="defect-item"><span class="defect-num">40</span><div class="defect-text"><strong>غياب preload/preconnect</strong>للخطوط والموارد الخارجية — يبطئ FCP.</div></div>
+            <div class="defect-item"><span class="defect-num">41</span><div class="defect-text"><strong>HTTP/2 غير مفعّل افتراضياً</strong>الخادم يدعمه لكن لا يستخدمه — Apache يحتاج إعداد.</div></div>
+            <div class="defect-item"><span class="defect-num">42</span><div class="defect-text"><strong>أخطاء إملائية في النصوص</strong>"إفتتاح" → "افتتاح"، "إهتمامك" → "اهتمامك" (همزة وصل).</div></div>
+            <div class="defect-item"><span class="defect-num">43</span><div class="defect-text"><strong>En-Dash في البريد الإلكتروني</strong>ask@ejadah–sa.com بدلاً من hyphen عادي — قد يجعله غير قابل للنقر.</div></div>
+            <div class="defect-item"><span class="defect-num">44</span><div class="defect-text"><strong>Sitemap مزدوج</strong>/sitemap.xml و /wp-sitemap.xml — قد يربك Google.</div></div>
+            <div class="defect-item"><span class="defect-num">45</span><div class="defect-text"><strong>عدم اتباع Mobile-First</strong>الميديا كويريز كلها max-width — Desktop-First قديم.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low -->
+      <div class="defect-category low animate-on-scroll">
+        <div class="defect-header" onclick="toggleDefect(this)">
+          <div class="defect-priority"><i class="fas fa-feather"></i></div>
+          <div class="defect-title">
+            <h3>عيوب ثانوية (تحسينات تكميلية)</h3>
+            <small>تفاصيل صغيرة لكنها ترفع مستوى الاحتراف</small>
+          </div>
+          <span class="defect-count">20 عيباً</span>
+          <span class="defect-toggle"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="defect-body">
+          <div class="defect-list">
+            <div class="defect-item"><span class="defect-num">46</span><div class="defect-text"><strong>غياب Service Worker / PWA</strong>لا يمكن للمستخدم تثبيت الموقع كتطبيق على الجوال.</div></div>
+            <div class="defect-item"><span class="defect-num">47</span><div class="defect-text"><strong>Manifest.json غير موجود</strong>يرجع 404 — يحرم الموقع من تجربة التطبيقات.</div></div>
+            <div class="defect-item"><span class="defect-num">48</span><div class="defect-text"><strong>غياب humans.txt و security.txt</strong>ملفات اختيارية لكنها تظهر الاحترافية.</div></div>
+            <div class="defect-item"><span class="defect-num">49</span><div class="defect-text"><strong>زر العودة للأعلى دائم الظهور</strong>يجب أن يظهر بعد 300px فقط من التمرير.</div></div>
+            <div class="defect-item"><span class="defect-num">50</span><div class="defect-text"><strong>روابط Footer مكررة من Nav</strong>بدون تنويع أو إضافة قيمة جديدة.</div></div>
+            <div class="defect-item"><span class="defect-num">51</span><div class="defect-text"><strong>شعارات الشركاء بدون توحيد ارتفاع</strong>تبدو غير منسقة بصرياً.</div></div>
+            <div class="defect-item"><span class="defect-num">52</span><div class="defect-text"><strong>غياب Search متقدم في المدونة</strong>محرك بحث داخلي محدود.</div></div>
+            <div class="defect-item"><span class="defect-num">53</span><div class="defect-text"><strong>مشروع نرويجي في البورتفوليو</strong>لا علاقة له بنشاط الشركة العقاري.</div></div>
+            <div class="defect-item"><span class="defect-num">54</span><div class="defect-text"><strong>رابط مطور خارجي بدون nofollow</strong>يفقد بعض link equity للمطور.</div></div>
+            <div class="defect-item"><span class="defect-num">55</span><div class="defect-text"><strong>Google Analytics غير مفعل بوضوح</strong>قد يكون عبر إضافة، لكن لم يظهر في HTML.</div></div>
+            <div class="defect-item"><span class="defect-num">56</span><div class="defect-text"><strong>غياب Google Search Console</strong>أو على الأقل لا يظهر التحقق منه.</div></div>
+            <div class="defect-item"><span class="defect-num">57</span><div class="defect-text"><strong>غياب Microsoft Clarity</strong>أداة مجانية لتحليل سلوك المستخدمين بـ Heatmaps.</div></div>
+            <div class="defect-item"><span class="defect-num">58</span><div class="defect-text"><strong>Touch targets صغيرة</strong>42×18px في الـ navigation (المطلوب 44×44).</div></div>
+            <div class="defect-item"><span class="defect-num">59</span><div class="defect-text"><strong>غياب Newsletter signup</strong>لا توجد طريقة لجمع البريد الإلكتروني.</div></div>
+            <div class="defect-item"><span class="defect-num">60</span><div class="defect-text"><strong>غياب سياسة الخصوصية والاستخدام</strong>متطلب قانوني وسعودي (نظام حماية البيانات).</div></div>
+            <div class="defect-item"><span class="defect-num">61</span><div class="defect-text"><strong>غياب مركز موارد للعملاء</strong>أدلة PDF، نماذج عقود، تقارير سوقية.</div></div>
+            <div class="defect-item"><span class="defect-num">62</span><div class="defect-text"><strong>غياب صفحة الوظائف (Careers)</strong>لاستقطاب الكفاءات.</div></div>
+            <div class="defect-item"><span class="defect-num">63</span><div class="defect-text"><strong>غياب صفحة الصحافة (Press)</strong>للتغطيات الإعلامية والبيانات الصحفية.</div></div>
+            <div class="defect-item"><span class="defect-num">64</span><div class="defect-text"><strong>غياب معاينة Live للنماذج</strong>المستخدم لا يرى نتيجة تلقائياً.</div></div>
+            <div class="defect-item"><span class="defect-num">65</span><div class="defect-text"><strong>غياب Dark Mode</strong>خاصية حديثة يفضلها كثير من المستخدمين ليلاً.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="roadmap" id="roadmap">
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">خطة التطوير الاستراتيجية</span>
+      <h2 class="section-title">خارطة الطريق على 4 مراحل</h2>
+      <p class="section-subtitle">خطة عملية متدرجة تحول الموقع من حالته الراهنة إلى منصة عقارية رقمية رائدة</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-marker"></div>
+        <div class="timeline-card">
+          <span class="timeline-phase">المرحلة الأولى</span>
+          <h3>الإصلاحات الحرجة العاجلة</h3>
+          <div class="duration"><i class="fas fa-bolt"></i> أسبوع - أسبوعين</div>
+          <p style="color:rgba(255,255,255,0.85);">إنقاذ المصداقية فوراً ومعالجة الأخطاء الكارثية:</p>
+          <ul>
+            <li>إزالة بقايا Lorem Ipsum والشهادات المكررة</li>
+            <li>إنشاء صفحات الخدمات الـ 3 المفقودة</li>
+            <li>تثبيت Rank Math SEO وتعبئة meta لكل صفحة</li>
+            <li>إضافة H1 لكل الصفحات وإصلاح الهرمية</li>
+            <li>إصلاح maximum-scale وتكرار DOM</li>
+            <li>تفعيل GA4 + Search Console</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-marker"></div>
+        <div class="timeline-card">
+          <span class="timeline-phase">المرحلة الثانية</span>
+          <h3>الأداء وإعادة الهيكلة</h3>
+          <div class="duration"><i class="fas fa-clock"></i> 1 - 2 شهر</div>
+          <p style="color:rgba(255,255,255,0.85);">تحسينات أساسية للأداء وتجربة المستخدم:</p>
+          <ul>
+            <li>تثبيت WP Rocket + Cloudflare CDN</li>
+            <li>تحويل الصور إلى WebP (Imagify/ShortPixel)</li>
+            <li>تطبيق Schema markup شامل</li>
+            <li>إعادة تصميم Navigation و Footer</li>
+            <li>إضافة Breadcrumbs و WhatsApp widget</li>
+            <li>إضافة 20 مقالة أساسية في المدونة</li>
+            <li>تحسين Core Web Vitals لتصبح خضراء</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-marker"></div>
+        <div class="timeline-card">
+          <span class="timeline-phase">المرحلة الثالثة</span>
+          <h3>التطويرات الاستراتيجية</h3>
+          <div class="duration"><i class="fas fa-rocket"></i> 3 - 6 أشهر</div>
+          <p style="color:rgba(255,255,255,0.85);">بناء قدرات رقمية تميز إجادة عن المنافسين:</p>
+          <ul>
+            <li>بوابة عملاء (Client Portal) متكاملة</li>
+            <li>حاسبة تقييم عقاري ذكية تفاعلية</li>
+            <li>نظام حجز اجتماعات (Calendar Booking)</li>
+            <li>دردشة مباشرة بالذكاء الاصطناعي</li>
+            <li>منصة المزادات الإلكترونية</li>
+            <li>إنشاء llms.txt و llms-full.txt</li>
+            <li>نسخة إنجليزية متكاملة (WPML)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-marker"></div>
+        <div class="timeline-card">
+          <span class="timeline-phase">المرحلة الرابعة</span>
+          <h3>الرؤية المستقبلية والتوسع</h3>
+          <div class="duration"><i class="fas fa-crown"></i> 6 - 12 شهر</div>
+          <p style="color:rgba(255,255,255,0.85);">تحويل إجادة إلى منصة PropTech سعودية:</p>
+          <ul>
+            <li>تطبيق جوال متكامل (iOS + Android)</li>
+            <li>منصة Big Data للتحليلات العقارية</li>
+            <li>خدمات Blockchain لتوثيق العقود</li>
+            <li>أكاديمية إجادة للتدريب المهني</li>
+            <li>منصة المستثمرين الأجانب</li>
+            <li>التوسع الإقليمي (الإمارات، الكويت)</li>
+            <li>التحول لـ Progressive Web App (PWA)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">ميزات جديدة مقترحة</span>
+      <h2 class="section-title">15 ميزة احترافية تنقل الموقع لمستوى آخر</h2>
+      <p class="section-subtitle">ميزات مدروسة بعناية تواكب أحدث تقنيات PropTech العالمية وتراعي خصوصية السوق السعودي</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-blog"></i></div>
+        <h3>مدونة احترافية متكاملة</h3>
+        <p>نظام إدارة محتوى متطور مع تصنيفات ذكية، محرك بحث داخلي، نظام تعليقات، ومشاركة اجتماعية تلقائية.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-id-card"></i></div>
+        <h3>بوابة عملاء (Client Portal)</h3>
+        <p>لوحة تحكم شخصية لكل عميل، متابعة طلبات التقييم لحظياً، تحميل تقارير آمنة، وتاريخ كامل للتعاملات.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+        <h3>حاسبة تقييم عقاري ذكية</h3>
+        <p>أداة تفاعلية تعطي تقدير سعر تقريبي بناءً على الموقع، المساحة، نوع العقار، ومعطيات السوق.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>حجز اجتماعات إلكتروني</h3>
+        <p>تقويم المستشارين متاح للحجز المباشر، مع تذكيرات SMS و WhatsApp وتكامل مع Google Calendar.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+        <h3>دردشة AI متخصصة</h3>
+        <p>مساعد ذكي يعمل 24/7، متخصص بالعقارات السعودية، يدعم العربية والإنجليزية ويحوّل ذكياً للموظفين.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>تكامل WhatsApp Business</h3>
+        <p>زر عائم، أتمتة الردود الأولية، إشعارات للعملاء، وتكامل مع CRM الداخلي.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-gavel"></i></div>
+        <h3>منصة المزادات الإلكترونية</h3>
+        <p>نظام رقمي كامل لإدارة المزادات العقارية مع نظام مزايدة فوري وتنبيهات عند انتهاء المزاد.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-vr-cardboard"></i></div>
+        <h3>جولات افتراضية 360°</h3>
+        <p>عرض المشاريع بجولات افتراضية ثلاثية الأبعاد تتيح للعملاء استكشاف العقارات عن بُعد.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-folder-tree"></i></div>
+        <h3>مركز موارد ومحتوى تعليمي</h3>
+        <p>أدلة PDF، قوالب وثائق قانونية، تقارير سوقية ربعية، إنفوجرافيك، وندوات ويب مسجلة.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-envelope"></i></div>
+        <h3>نظام نشرة بريدية متقدم</h3>
+        <p>نشرة أسبوعية مع تقسيم الجمهور (Segmentation)، أتمتة الحملات، وتكامل مع HubSpot/Mailchimp.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-language"></i></div>
+        <h3>دعم متعدد اللغات</h3>
+        <p>نسخة إنجليزية احترافية للمستثمرين الأجانب، مع إمكانية إضافة الصينية والروسية لاحقاً.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-moon"></i></div>
+        <h3>الوضع الداكن (Dark Mode)</h3>
+        <p>خيار التبديل التلقائي حسب وقت اليوم، حفظ تفضيل المستخدم، وتصميم متناسق في كلا الوضعين.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-mobile-screen"></i></div>
+        <h3>تطبيق ويب تقدمي (PWA)</h3>
+        <p>تثبيت الموقع كتطبيق على الجوال، عمل دون اتصال، وإشعارات Push للأخبار والتحديثات.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>لوحة تحليلات السوق</h3>
+        <p>تقارير ديناميكية بأسعار العقار في الأحياء السعودية، تحليلات اتجاهات الأسعار، وتوقعات استثمارية.</p>
+      </div>
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>صفحات قانونية متكاملة</h3>
+        <p>سياسة خصوصية، شروط استخدام، سياسة الكوكيز — متوافقة مع نظام حماية البيانات السعودي PDPL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Importance -->
+<section class="blog-importance" id="blog">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">المدونة الاستراتيجية</span>
+      <h2 class="section-title">لماذا المدونة ضرورة استراتيجية وليست رفاهية؟</h2>
+      <p class="section-subtitle">المدونة هي الأصل الرقمي الأكثر ربحية على المدى الطويل — تعمل لسنوات بتكلفة مرة واحدة</p>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-info animate-on-scroll">
+        <h3><i class="fas fa-trophy"></i> 6 فوائد قاطعة لا تقبل الجدل</h3>
+        <div class="benefit-item">
+          <div class="benefit-num">1</div>
+          <div class="benefit-content">
+            <h4>زيادة الزيارات العضوية +200%</h4>
+            <p>كل مقال = صفحة تتموضع على Google لكلمة بحثية. شركة بدون مدونة تخسر 70% من الفرص العضوية.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">2</div>
+          <div class="benefit-content">
+            <h4>بناء السلطة الرقمية (Authority)</h4>
+            <p>المحتوى المتخصص يضع إجادة كمرجع يستشيره المستثمرون قبل اتخاذ قرارات الشراء بقيمة الملايين.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">3</div>
+          <div class="benefit-content">
+            <h4>زيادة معدل التحويل 6 أضعاف</h4>
+            <p>الزائر الذي يقرأ مقالاً تعليمياً يثق أكثر بالشركة ويتحول إلى عميل بنسبة أعلى وفق دراسات HubSpot.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">4</div>
+          <div class="benefit-content">
+            <h4>تقليل تكلفة اكتساب العميل (CAC)</h4>
+            <p>المحتوى يعمل لسنوات بتكلفة مرة واحدة، عكس الإعلانات المدفوعة التي تتوقف بانتهاء الميزانية.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">5</div>
+          <div class="benefit-content">
+            <h4>تغذية وسائل التواصل الاجتماعي</h4>
+            <p>كل مقال = 5-10 منشورات سوشيال + Reels + كاروسيل، يقلل عبء فريق إنشاء المحتوى بنسبة 60%.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">6</div>
+          <div class="benefit-content">
+            <h4>الظهور في إجابات ChatGPT و Gemini</h4>
+            <p>المحتوى المنظم يتم اقتباسه في إجابات الذكاء الاصطناعي — قناة عملاء جديدة كلياً للمستقبل.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-types animate-on-scroll">
+        <div class="content-type-card">
+          <h4><i class="fas fa-graduation-cap"></i> المحتوى التعليمي <span class="percent">40%</span></h4>
+          <p>"كيف تختار مُقيّماً عقارياً معتمداً؟" - "10 أخطاء يقع فيها المستثمر العقاري الجديد" - "خطوات بيع عقارك في السعودية".</p>
+        </div>
+        <div class="content-type-card">
+          <h4><i class="fas fa-folder-open"></i> الحالات الدراسية <span class="percent">20%</span></h4>
+          <p>"كيف ضاعفنا قيمة عقار عميل خلال 6 أشهر" - "نجاح مزاد عقاري حقق 120% من القيمة المتوقعة" - مع أرقام حقيقية.</p>
+        </div>
+        <div class="content-type-card">
+          <h4><i class="fas fa-chart-line"></i> أخبار السوق والتحليلات <span class="percent">20%</span></h4>
+          <p>تقارير ربعية عن أسعار العقار في الرياض وجدة، أحياء النمو، تأثير قرارات هيئة العقار، رؤية 2030.</p>
+        </div>
+        <div class="content-type-card">
+          <h4><i class="fas fa-clipboard-list"></i> النصائح العملية <span class="percent">15%</span></h4>
+          <p>"5 نصائح لتأجير عقارك بأفضل سعر" - "حساب جدوى مشروع عقاري في 7 خطوات" - "دليل المستثمر الأجنبي".</p>
+        </div>
+        <div class="content-type-card">
+          <h4><i class="fas fa-microphone"></i> المقابلات والآراء <span class="percent">5%</span></h4>
+          <p>مقابلات مع المسؤولين، آراء خبراء السوق، بودكاست عقاري شهري ينشر على Spotify و Apple Podcasts.</p>
+        </div>
+        <div class="content-type-card" style="border-right-color:var(--success);background:linear-gradient(135deg,rgba(16,185,129,0.04),white);">
+          <h4 style="color:var(--success);"><i class="fas fa-check-double"></i> التكرار المثالي للنشر</h4>
+          <p><strong>6 مقالات شهرياً</strong> (3 تعليمية + 1 حالة دراسية + 1 تحليل سوق + 1 نصيحة) بمتوسط 1200-2000 كلمة. + إنفوجرافيك أسبوعي + نشرة بريدية أسبوعية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI Section -->
+<section class="roi" id="roi">
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">العائد على الاستثمار</span>
+      <h2 class="section-title">الأرقام المتوقعة خلال 12 شهراً</h2>
+      <p class="section-subtitle">توقعات مبنية على معايير الصناعة وأداء شركات عقارية مماثلة في الخليج</p>
+    </div>
+
+    <div class="roi-table-wrap animate-on-scroll">
+      <div style="overflow-x:auto;">
+        <table class="roi-table">
+          <thead>
+            <tr>
+              <th>المؤشر</th>
+              <th>قبل التطوير</th>
+              <th>بعد التطوير</th>
+              <th>التحسن</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الزيارات العضوية الشهرية</strong></td>
+              <td>~5,000</td>
+              <td>~25,000</td>
+              <td><span class="badge-up"><i class="fas fa-arrow-up"></i> +400%</span></td>
+            </tr>
+            <tr>
+              <td><strong>الكلمات المفتاحية في الصفحة الأولى</strong></td>
+              <td>5-10</td>
+              <td>80-100</td>
+              <td><span class="badge-up"><i class="fas fa-arrow-up"></i> +1000%</span></td>
+            </tr>
+            <tr>
+              <td><strong>معدل التحويل (Conversion Rate)</strong></td>
+              <td>1-2%</td>
+              <td>4-6%</td>
+              <td><span class="badge-up"><i class="fas fa-arrow-up"></i> +200%</span></td>
+            </tr>
+            <tr>
+              <td><strong>العملاء المحتملين شهرياً</strong></td>
+              <td>30-50</td>
+              <td>200-350</td>
+              <td><span class="badge-up"><i class="fas fa-arrow-up"></i> +550%</span></td>
+            </tr>
+            <tr>
+              <td><strong>متوسط وقت الزيارة</strong></td>
+              <td>1-2 دقيقة</td>
+              <td>4-6 دقائق</td>
+              <td><span class="badge-up"><i class="fas fa-arrow-up"></i> +200%</span></td>
+            </tr>
+            <tr>
+              <td><strong>معدل الارتداد (Bounce Rate)</strong></td>
+              <td>65-75%</td>
+              <td>35-45%</td>
+              <td><span class="badge-down"><i class="fas fa-arrow-down"></i> -45%</span></td>
+            </tr>
+            <tr>
+              <td><strong>وقت تحميل الصفحة</strong></td>
+              <td>30+ ثانية</td>
+              <td>&lt; 2.5 ثانية</td>
+              <td><span class="badge-down"><i class="fas fa-arrow-down"></i> -92%</span></td>
+            </tr>
+            <tr>
+              <td><strong>مشتركو النشرة البريدية</strong></td>
+              <td>0</td>
+              <td>5,000+</td>
+              <td><span class="badge-up"><i class="fas fa-star"></i> جديد</span></td>
+            </tr>
+            <tr>
+              <td><strong>Domain Authority</strong></td>
+              <td>20-25</td>
+              <td>45-55</td>
+              <td><span class="badge-up"><i class="fas fa-arrow-up"></i> +100%</span></td>
+            </tr>
+            <tr>
+              <td><strong>تكلفة اكتساب العميل (CAC)</strong></td>
+              <td>مرتفعة</td>
+              <td>منخفضة</td>
+              <td><span class="badge-down"><i class="fas fa-arrow-down"></i> -45%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="cta-card animate-on-scroll">
+      <h2>الوقت الأفضل للبدء كان قبل سنة،<br>والوقت الثاني الأفضل هو <span>اليوم</span></h2>
+      <p>
+        إجادة المهنية تملك كل المقومات (20+ سنة خبرة، 200+ مشروع، 100+ موظف معتمد) لتكون
+        الرائد الرقمي للقطاع العقاري السعودي. كل يوم تأخير هو يوم يستحوذ فيه المنافسون على السوق الرقمي.
+      </p>
+      <div class="cta-quote">
+        <i class="fas fa-quote-right"></i>
+        <p>
+          "في عام 2026، الشركة العقارية الرائدة ليست هي الأقدم أو الأكبر، بل هي الأكثر تطوراً رقمياً.
+          الموقع ليس بطاقة تعريف فقط — هو موظف مبيعات يعمل 24/7، 365 يوماً في السنة."
+        </p>
+      </div>
+      <p style="font-weight:700;color:var(--gold-light);">
+        <i class="fas fa-arrow-left" style="margin-left:0.5rem;"></i>
+        نوصي بالبدء فوراً بتنفيذ المرحلة الأولى لإيقاف نزيف المصداقية
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">EJADAH ANALYSIS REPORT</div>
+    <p>التقرير الاستراتيجي الشامل لتحليل وتطوير موقع شركة إجادة المهنية</p>
+    <div class="footer-meta">
+      <p>تم إعداد هذا التقرير لـ <strong style="color:var(--gold-light);">صاحب الشركة والإدارة التنفيذية</strong></p>
+      <p style="margin-top:0.5rem;">© 2026 — تقرير تحليلي احترافي | الإصدار 1.0 | جميع التوصيات قابلة للتنفيذ خلال 12 شهراً</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="العودة للأعلى"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+// ==================== Loader ====================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 1200);
+});
+
+// ==================== Navbar Scroll Effect ====================
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+const readingProgress = document.getElementById('readingProgress');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollPercent = (scrollY / docHeight) * 100;
+
+  if (scrollY > 50) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+
+  if (scrollY > 400) backToTop.classList.add('visible');
+  else backToTop.classList.remove('visible');
+
+  readingProgress.style.width = scrollPercent + '%';
+});
+
+// ==================== Mobile Nav Toggle ====================
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  const icon = navToggle.querySelector('i');
+  icon.classList.toggle('fa-bars');
+  icon.classList.toggle('fa-xmark');
+});
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    const icon = navToggle.querySelector('i');
+    icon.classList.add('fa-bars');
+    icon.classList.remove('fa-xmark');
+  });
+});
+
+// ==================== Back to Top ====================
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ==================== Tabs ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tabId = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  });
+});
+
+// ==================== Defects Toggle ====================
+function toggleDefect(header) {
+  const category = header.parentElement;
+  category.classList.toggle('open');
+}
+
+// ==================== Counter Animation ====================
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target + (target >= 40 ? '+' : '');
+  }
+  requestAnimationFrame(update);
+}
+
+// ==================== Intersection Observer for Animations ====================
+const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Counter animation
+      if (entry.target.classList.contains('hero-stats')) {
+        entry.target.querySelectorAll('.num').forEach(num => animateCounter(num));
+      }
+      // Score circle animation
+      if (entry.target.id === 'scoreCircle') {
+        entry.target.classList.add('animated');
+      }
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+// Observe hero stats and score circle separately
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) observer.observe(heroStats);
+
+const scoreCircle = document.getElementById('scoreCircle');
+if (scoreCircle) {
+  const scoreObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+        scoreObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  scoreObserver.observe(scoreCircle);
+}
+
+// ==================== Smooth Scroll Offset ====================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = navbar.offsetHeight + 20;
+      const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+    }
+  });
+});
+
+// ==================== Preloader Hide ====================
+setTimeout(() => {
+  if (document.getElementById('loader')) {
+    document.getElementById('loader').classList.add('hidden');
+  }
+}, 2000);
+</script>
+
+</body>
+</html>
